@@ -33,7 +33,7 @@ test("requestVehicleHistory 은(는) 인증 헤더와 경로로 호출한다", a
 test("getVehicleHistory 은(는) 인증 헤더와 경로로 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {
-		const result = await lib.getVehicleHistory({"transactionId":"sample-transactionId","job_id":"JOB1"}, { apiKey: "KEY", baseUrl: s.base });
+		const result = await lib.getVehicleHistory({"transactionId":"sample-transactionId"}, { apiKey: "KEY", baseUrl: s.base });
 		assert.strictEqual(result.api.success, true);
 		assert.strictEqual(s.seen[0].method, "POST");
 		assert.strictEqual(s.seen[0].url, "/rest/get_vehicle_history");
@@ -57,7 +57,7 @@ test("requestVehicleRegisterDoc 은(는) 인증 헤더와 경로로 호출한다
 test("getVehicleRegisterDoc 은(는) 인증 헤더와 경로로 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {
-		const result = await lib.getVehicleRegisterDoc({"transactionId":"sample-transactionId","job_id":"JOB1"}, { apiKey: "KEY", baseUrl: s.base });
+		const result = await lib.getVehicleRegisterDoc({"transactionId":"sample-transactionId"}, { apiKey: "KEY", baseUrl: s.base });
 		assert.strictEqual(result.api.success, true);
 		assert.strictEqual(s.seen[0].method, "POST");
 		assert.strictEqual(s.seen[0].url, "/rest/get_vehicle_register_doc");
