@@ -197,12 +197,6 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 차량 이력 조회는 조회자 본인의 휴대폰 승인이 필요합니다. 승인 거부·만료·실패 응답은 결과 요금이 차감되지 않습니다.
 
-## 함께 쓰는 라이브러리
-
-| 패키지 | npm | GitHub |
-| --- | --- | --- |
-| korean-vehicle-recall | [npm](https://www.npmjs.com/package/korean-vehicle-recall) | [GitHub](https://github.com/lead788/korean-vehicle-recall) |
-
 ## 링크
 
 - [개발가이드](https://apick.app/dev_guide/data_vehicle_history?utm_source=github&utm_medium=lib&utm_campaign=korean-vehicle-history)
