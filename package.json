@@ -1,0 +1,53 @@
+{
+  "name": "korean-vehicle-history",
+  "version": "1.0.0",
+  "description": "차량 통합이력과 자동차등록원부를 조회하는 Node.js 라이브러리 | Look up Korean vehicle history and the vehicle registration document.",
+  "keywords": [
+    "korean",
+    "korea",
+    "vehicle-history",
+    "car-history",
+    "vehicle-registration",
+    "car-registration",
+    "차량이력조회",
+    "자동차등록원부",
+    "차량통합이력",
+    "중고차이력",
+    "차량번호조회",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/data_vehicle_history?utm_source=npm&utm_medium=lib&utm_campaign=korean-vehicle-history",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-vehicle-history.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-vehicle-history/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}

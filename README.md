@@ -1,0 +1,140 @@
+# korean-vehicle-history — 차량 이력·자동차등록원부 조회 (Korean vehicle history and registration document lookup)
+
+[![npm](https://img.shields.io/npm/v/korean-vehicle-history.svg)](https://www.npmjs.com/package/korean-vehicle-history) [![license](https://img.shields.io/npm/l/korean-vehicle-history.svg)](LICENSE)
+
+**차량 통합이력과 자동차등록원부를 조회하는 Node.js 라이브러리.** Look up Korean vehicle history and the vehicle registration document.
+
+의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
+
+## 30초 시작
+
+```bash
+npm install korean-vehicle-history
+```
+
+```js
+const { requestVehicleHistory } = require('korean-vehicle-history');
+
+// 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+const result = await requestVehicleHistory({ name: 'sample-name', birthDate: 'sample-birthDate', phone: 'sample-phone', authProvider: 'sample-authProvider', carNumber: 'sample-carNumber', rrn: 'sample-rrn', ownerName: 'sample-ownerName', telco: 'sample-telco' });
+console.log(result.data);
+```
+
+## 먼저 요금 없이 체험하기
+
+1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-vehicle-history)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
+2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+
+```js
+await requestVehicleHistory({ name: 'sample-name', birthDate: 'sample-birthDate', phone: 'sample-phone', authProvider: 'sample-authProvider', carNumber: 'sample-carNumber', rrn: 'sample-rrn', ownerName: 'sample-ownerName', telco: 'sample-telco' }, { test: true });
+```
+
+## 제공 함수
+
+| 함수 | 설명 | 판매가 |
+| --- | --- | --- |
+| `requestVehicleHistory()` | 차량 이력 조회 인증 요청 | 20P |
+| `getVehicleHistory()` | 차량 이력 결과 조회 | 개발가이드 참고 |
+| `requestVehicleRegisterDoc()` | 자동차등록원부 조회 요청 | 20P |
+| `getVehicleRegisterDoc()` | 자동차등록원부 결과 조회 | 개발가이드 참고 |
+| `waitForVehicleHistory(id)` | 휴대폰 승인과 결과 준비가 끝날 때까지 기다려 결과를 돌려줍니다 | - |
+| `waitForVehicleRegisterDoc(id)` | 휴대폰 승인과 결과 준비가 끝날 때까지 기다려 결과를 돌려줍니다 | - |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+
+### `requestVehicleHistory(input, options?)` — 차량 이력 조회 인증 요청
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `name` | string | 필수 | 이름 |
+| `birthDate` | string | 필수 | 생년월일 YYYYMMDD |
+| `phone` | string | 필수 | 본인 명의 휴대폰 번호(숫자만) |
+| `authProvider` | string | 필수 | 간편인증 방식 |
+| `telco` | string | 조건부 | 통신사(authProvider 가 pass 일 때 필수: S, K, L, SA, KA, LA) |
+| `carNumber` | string | 필수 | 차량번호 |
+| `rrn` | string | 필수 | 조회자 본인 주민번호(뒤 7자리 또는 13자리) |
+| `ownerName` | string | 필수 | 소유자명(법인차는 법인명) |
+| `products` | string | 선택 | 받을 항목(쉼표 구분, 생략하면 전체) |
+| `format` | string | 선택 | json(기본), pdf, both |
+
+### `getVehicleHistory(input, options?)` — 차량 이력 결과 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | string | 필수 | 접수 응답의 transactionId 입니다. |
+
+### `requestVehicleRegisterDoc(input, options?)` — 자동차등록원부 조회 요청
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `carNumber` | string | 필수 | 차량번호 |
+| `ownerName` | string | 필수 | 소유자명(법인차는 법인명) |
+| `format` | string | 선택 | json(기본), pdf, both |
+
+### `getVehicleRegisterDoc(input, options?)` — 자동차등록원부 결과 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | string | 필수 | 접수 응답의 transactionId 입니다. |
+
+## 옵션
+
+```js
+{ apiKey, test, baseUrl, timeoutMs }
+```
+
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+
+## 승인 후 결과 받기 — `waitForVehicleHistory`
+
+```js
+const { requestVehicleHistory, waitForVehicleHistory } = require('korean-vehicle-history');
+const accepted = await requestVehicleHistory({ name: 'sample-name', birthDate: 'sample-birthDate', phone: 'sample-phone', authProvider: 'sample-authProvider', carNumber: 'sample-carNumber', rrn: 'sample-rrn', ownerName: 'sample-ownerName', telco: 'sample-telco' });
+// 사용자가 휴대폰에서 승인할 때까지 기다린 뒤 결과를 돌려줍니다.
+const result = await waitForVehicleHistory(accepted.data.transactionId);
+```
+
+## 승인 후 결과 받기 — `waitForVehicleRegisterDoc`
+
+```js
+const { requestVehicleRegisterDoc, waitForVehicleRegisterDoc } = require('korean-vehicle-history');
+const accepted = await requestVehicleRegisterDoc({ carNumber: 'sample-carNumber', ownerName: 'sample-ownerName' });
+// 사용자가 휴대폰에서 승인할 때까지 기다린 뒤 결과를 돌려줍니다.
+const result = await waitForVehicleRegisterDoc(accepted.data.transactionId);
+```
+
+## AI 에이전트로 쓰기
+
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+
+## 자주 묻는 질문
+
+**어떻게 동작하나요?**
+
+접수 함수로 인증 요청을 보내면 사용자가 휴대폰에서 승인합니다. 승인과 결과 준비가 끝날 때까지 wait 함수가 기다린 뒤 결과를 돌려줍니다. 승인 유효시간은 5분입니다.
+
+**접수만 하면 요금이 나가나요?**
+
+접수에는 20P 의 인증 요청 요금이 있고, 결과 단가는 결과가 처음 제공될 때 1회 차감됩니다. 같은 결과의 재조회는 무료입니다.
+
+**실패하면 어떻게 되나요?**
+
+차량 이력 조회는 조회자 본인의 휴대폰 승인이 필요합니다. 승인 거부·만료·실패 응답은 결과 요금이 차감되지 않습니다.
+
+## 함께 쓰는 라이브러리
+
+| 패키지 | npm | GitHub |
+| --- | --- | --- |
+| korean-vehicle-recall | [npm](https://www.npmjs.com/package/korean-vehicle-recall) | [GitHub](https://github.com/lead788/korean-vehicle-recall) |
+
+## 링크
+
+- [개발가이드](https://apick.app/dev_guide/data_vehicle_history?utm_source=github&utm_medium=lib&utm_campaign=korean-vehicle-history)
+- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-vehicle-history)
+- 통합 SDK: [`apick-api`](https://www.npmjs.com/package/apick-api)
+
+## 라이선스
+
+MIT
