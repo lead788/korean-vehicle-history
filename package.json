@@ -1,6 +1,6 @@
 {
   "name": "korean-vehicle-history",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "차량 통합이력과 자동차등록원부를 조회하는 Node.js 라이브러리 | Look up Korean vehicle history and the vehicle registration document. | requestVehicleHistory(), requestVehicleRegisterDoc() | APICK REST API client",
   "keywords": [
     "korean",
